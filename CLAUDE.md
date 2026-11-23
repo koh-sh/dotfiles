@@ -24,6 +24,8 @@ This rule exists because of a real incident: silent `--force` apply of unrelated
 
 `home/dot_claude/` is the chezmoi source of the global `~/.claude/` config, so changes there apply to every project.
 
+Write files under `home/dot_claude/` in English. The one exception is a skill whose subject is Japanese text itself, such as `draft-message`: it is written in Japanese, because its rules and examples are Japanese expressions.
+
 ## mise bootstrap (Homebrew packages and macOS defaults)
 
 Homebrew formulae, casks, Mac App Store apps and macOS `defaults` are declared
