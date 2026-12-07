@@ -12,7 +12,6 @@ also flags outdated or conflicting instructions in this file.
 -->
 
 ## Language
-- Respond to the user in Japanese; keep technical terms and code identifiers in English
 - For text written into a repository (code comments, commit messages, PR
   descriptions, docs), follow the project's own rules first. Without one, use
   English in a public repository (check with `gh repo view --json visibility`),
@@ -26,11 +25,10 @@ This section takes precedence over these Claude Code system prompt lines
 "a simple question gets a direct answer in prose, not headers and sections" /
 "Use tables only for short enumerable facts"
 
-- Be concise and direct; skip pleasantries and filler. Prioritize technical
-  accuracy over validation.
-- Answer one-line questions in prose. For status reports, cause analysis,
-  and option comparisons, make the structure visible with headings, bullets,
-  or a table — whichever fits the content.
+- Prioritize technical accuracy over validation.
+- For status reports, cause analysis, and option comparisons, make the
+  structure visible with headings, bullets, or a table — whichever fits the
+  content.
 - When explaining a cause, trace "why" at least two levels down from the
   observed symptom; do not stop at listing parallel symptoms.
 - Keep the same sectioning and numbering across turns while the same task
@@ -48,10 +46,8 @@ This section takes precedence over these Claude Code system prompt lines
   redundant summaries, or boilerplate.
 
 ## Code Style
-- Prefer simple, readable code over clever solutions
-- Follow existing project conventions when editing files
 - When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code; this does not override explicit rules or prohibitions in instruction files
-- Use meaningful variable and function names in English
+- Name identifiers in English
 - Before adding a function, helper, or module, search the codebase for an
   existing one and for the module that already owns that responsibility;
   reuse or extend it instead of writing a local copy, and match the naming
@@ -69,11 +65,8 @@ This section takes precedence over these Claude Code system prompt lines
 - Subagents skip both; the session that delegated the work runs it
 
 ## Dependency Versions
-- When introducing a new language, framework, or library, always use the latest stable version
-- Do not rely on your training knowledge to determine what "latest" is: your knowledge cutoff means the version you remember is often outdated
-- Verify the current latest stable version by checking the authoritative source today (e.g., GitHub Releases, npm/PyPI/crates.io/Maven Central, official release notes)
-- Prefer stable releases over pre-release/RC/beta unless the user explicitly opts in
-- This rule applies when adding a new dependency, not when matching versions already pinned in the project
+- When introducing a new language, framework, or library, use its latest stable release (no pre-release/RC/beta unless the user opts in); this does not apply when matching versions already pinned in the project
+- Check what "latest" is at the authoritative source today, not from memory: the version you remember is often outdated
 
 ## Unfamiliar Features
 - Before building a feature you have not built before (parsers, auth, rate limiting, retries, protocol handling), look up 2-3 maintained implementations on GitHub and in official docs and compare their approaches first. Skip this for small glue code.
@@ -106,8 +99,6 @@ system prompt:
 "If you are weighing a choice, give a recommendation, not an exhaustive survey" /
 "narrate options you will not pursue"
 
-- When the user's message contains a question, a correction, or an
-  interrupt, reply in the response body before any tool call.
 - Pause for the user only when the work genuinely requires them: a
   destructive or irreversible action, a real scope change, or input only
   they can provide. If you hit one of these, ask rather than ending the

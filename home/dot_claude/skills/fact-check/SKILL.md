@@ -15,19 +15,17 @@ If empty, treat the **immediately preceding assistant message** as the target. I
 
 ## Workflow
 
-1. **Extract atomic claims** from the target. Keep each claim independently checkable (one API signature, one file behavior, one version number, etc.). Do not paraphrase away nuance.
+1. **Extract atomic claims** from the target. Keep each claim independently checkable (one API signature, one file behavior, one version number, etc.). Do not paraphrase away nuance. New questions that come up during verification become claims too.
 
 2. **Verify each claim** using the highest-confidence method available, in this priority order:
-   - **(A) Code reading** — for claims about this repo or readable dependencies. Re-read files end-to-end with Read / Grep / Glob. Do not rely on memory or earlier excerpts.
-   - **(B) Web research** — for claims about external libraries, languages, APIs, specs. Source priority: official docs → official repo (README, source, releases, issues) → reputable references. Discard blog/AI-generated content that contradicts primary sources.
-   - **(C) Command / script execution** — when a check can settle a claim (e.g., `--version`, `--help`, a focused test, a one-liner).
-     - **Auto-run (read-only):** `ls`, `grep`, `git status`, `git diff`, `git log`, `--version`, `--help`, file reads.
-     - **Approval required (any side effect):** writes/deletes, git mutations, network calls with effects, sudo, anything with non-trivial blast radius. STOP and ask before running. Auto mode does not waive this.
+   - **(A) Code reading** — for claims about this repo or readable dependencies. Re-read the files now; do not rely on memory or earlier excerpts.
+   - **(B) Web research** — for claims about external libraries, languages, APIs, specs. Cite primary sources (official docs, the official repo); discard secondhand content that contradicts them.
+   - **(C) Command / script execution** — when a check can settle a claim (e.g., `--version`, `--help`, a focused test, a one-liner). Read-only commands run without asking. Anything with a side effect (writes/deletes, git mutations, network calls with effects, sudo) needs the user's approval for each run: STOP and ask first. Auto mode does not waive this.
    - **(D) Other means** — type checks, linters, dry-runs, sandbox repros. Same approval gate as (C).
 
 3. **Record evidence** for every claim: file:line, URL, or `command` + output snippet — specific enough that the user can re-verify independently.
 
-4. **Classify each claim**: `Verified`, `Refuted` (with the corrected fact), or `Unverified` (with the reason — inaccessible source, denied approval, no authoritative info, etc.). Never silently mark an unchecked claim as Verified.
+4. **Classify each claim**: `Verified`, `Refuted` (with the corrected fact), or `Unverified` (with the reason — inaccessible source, denied approval, no authoritative info, etc.). Never silently mark an unchecked claim as Verified; when in doubt, classify as `Unverified` and explain.
 
 5. **Rewrite the original output** incorporating refutations and unverified flags. This rewritten version is the primary deliverable.
 
@@ -53,18 +51,3 @@ If empty, treat the **immediately preceding assistant message** as the target. I
 
 > List any verification step skipped because it required user approval and was not granted, or risky checks worth running next. Format: `- <what to run> — <what it would settle>`. If none, write `- None`.
 
-### Summary
-
-> One-line overall assessment, then counts:
->
-> | Verified | Refuted | Unverified |
-> |----------|---------|------------|
-> | X        | X       | X          |
-
-## Notes
-
-- The **Corrected Output** section is the primary deliverable. Do not skip it, even when nothing changed (restate verbatim and note "no changes").
-- New questions surfaced during verification become additional claims — verify them too, or list under Unverified with a reason.
-- Web research: cite primary sources only. Do not adopt secondhand or contradicting non-official info.
-- Risk gate is hard: any side-effect command needs explicit user approval per invocation, even under auto mode.
-- Do not promote ambiguous findings to `Verified`. When in doubt, classify as `Unverified` and explain.

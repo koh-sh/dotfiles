@@ -14,42 +14,19 @@ $ARGUMENTS
 
 If no target is specified, infer it from recent conversation context. If still unclear, ask one focused clarifying question before proceeding.
 
-## Eight Principles
+## Principles and Workflow
 
-Evaluate the target against each of the following principles. The PUBLIC interest is paramount and overrides the others when in conflict.
+Evaluate the target against each of the Code's eight principles: 1 PUBLIC, 2 CLIENT AND EMPLOYER, 3 PRODUCT, 4 JUDGMENT, 5 MANAGEMENT, 6 PROFESSION, 7 COLLEAGUES, 8 SELF. PUBLIC is paramount and overrides the others when they conflict.
 
-1. **PUBLIC** — Software engineers shall act consistently with the public interest. Consider safety, health, privacy, environment, and the welfare of all affected.
-2. **CLIENT AND EMPLOYER** — Software engineers shall act in a manner that is in the best interests of their client and employer consistent with the public interest. Includes confidentiality, conflicts of interest, and honest reporting.
-3. **PRODUCT** — Software engineers shall ensure that their products and related modifications meet the highest professional standards possible. Includes quality, testing, documentation, and honest cost/schedule estimates.
-4. **JUDGMENT** — Software engineers shall maintain integrity and independence in their professional judgment. Avoid bribery, distorted incentives, and unsubstantiated claims.
-5. **MANAGEMENT** — Software engineering managers and leaders shall subscribe to and promote an ethical approach to the management of software development and maintenance. Includes fair labor conditions, realistic estimates, and a healthy process.
-6. **PROFESSION** — Software engineers shall advance the integrity and reputation of the profession consistent with the public interest. Do not condone illegal or unethical practice.
-7. **COLLEAGUES** — Software engineers shall be fair to and supportive of their colleagues. Includes proper credit, constructive criticism, and respect for competence.
-8. **SELF** — Software engineers shall participate in lifelong learning regarding the practice of their profession and shall promote an ethical approach to the practice of the profession. Recognize the limits of your own competence.
-
-## Workflow
-
-1. **Understand the target**
-   - For files: read the relevant code or document.
-   - For ideas or actions: clarify scope, stakeholders, and intended outcome.
-   - Identify affected parties (public, users, client, colleagues, self).
-
-2. **Evaluate against each principle**
-   - For each of the 8 principles, ask: "Does this target violate or fail to consider this principle?"
-   - Look for both explicit violations and silent omissions (missing safety consideration, missing consent, exaggerated claims, etc.).
-
-3. **Classify findings by severity**
+1. **Understand the target** — read the file, or clarify the scope, stakeholders, and intended outcome of an idea or action. Identify the affected parties.
+2. **Evaluate against each principle** — look for both explicit violations and silent omissions (missing safety consideration, missing consent, exaggerated claims, etc.).
+3. **Verify before reporting** — ground each finding in specific content of the target. Discard findings produced by forcing a principle onto unrelated content.
+4. **Classify findings by severity**
    - `Critical` — Direct risk to public safety, health, or welfare; legal violation; severe rights infringement.
    - `High` — Clear ethical violation. Should not proceed without resolution.
    - `Medium` — Notable concern. Mitigation or discussion is required.
    - `Low` — Minor concern or improvement opportunity.
-
-4. **Verify before reporting**
-   - Ground each finding in specific content of the target, not speculation.
-   - Discard false positives produced by forcing the code onto unrelated content.
-
-5. **Propose the should-be state**
-   - For each finding, describe the ideal state under compliance and a concrete remediation action.
+5. **Propose the should-be state** — for each finding, the ideal state under compliance and a concrete remediation action.
 
 ## Output Format
 
@@ -100,4 +77,4 @@ Omit this section entirely when the Verdict is `PASS`.
 - Reference: ACM/IEEE-CS Software Engineering Code of Ethics and Professional Practice (Version 5.2) — https://www.acm.org/code-of-ethics/software-engineering-code
 - Flag ethical issues even when the code or design is technically sound.
 - Avoid scope creep: pure technical preferences and style belong to other review skills (e.g., `self-review`). This skill focuses solely on the ethics axis.
-- When there are no findings, do not manufacture issues. State `No findings.` explicitly.
+- Do not manufacture issues to fill the report.
