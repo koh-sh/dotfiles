@@ -2,7 +2,7 @@
 
 <!--
 Maintenance: some sections quote Claude Code system prompt lines verbatim
-(as of Claude Code 2.1.319, 2026-11). After a major Claude Code update,
+(as of Claude Code 2.1.337, 2026-12). After a major Claude Code update,
 re-check that the quoted lines still exist (session transcripts record each
 API request's system prompt); each rule remains valid as a standalone
 definition even when they do not. The two lines quoted under "Response
