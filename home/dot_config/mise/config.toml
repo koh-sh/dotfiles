@@ -1,5 +1,7 @@
 [tools]
-terraform = 'latest'
+# Pinned to a release published before HashiCorp's CI compromise (HCSEC-2026-64).
+# Return to 'latest' once HashiCorp announces that its release signing keys are rotated.
+terraform = '1.17.3'
 ruby = 'latest'
 go = 'latest'
 rust = 'latest'
