@@ -42,8 +42,9 @@ npm install -g \
 
 [tools.python]
 version = 'latest'
-# -I keeps the working directory off sys.path, so a pip module there is never imported
-postinstall = 'python -I -m pip install ipython boto3'
+# -I keeps the working directory off sys.path, so a pip module there is never imported.
+# minimum_release_age does not reach what pip installs here; keep the same cutoff in days
+postinstall = 'python -I -m pip install --uploaded-prior-to P3D ipython boto3'
 
 [settings]
 idiomatic_version_file_enable_tools = [
