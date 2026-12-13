@@ -123,6 +123,11 @@
     ],
     "defaultMode": "auto"
   },
+  "skillOverrides": {
+    "find-skills": "off",
+    "terminal-browser": "off",
+    "ethics-review": "off"
+  },
   "hooks": {
     "Stop": [
       {
@@ -166,11 +171,6 @@
     "rust-analyzer-lsp@claude-plugins-official": false,
     "gopls-lsp@claude-plugins-official": false
   },
-  "skillOverrides": {
-    "find-skills": "off",
-    "terminal-browser": "off",
-    "ethics-review": "off"
-  },
   "extraKnownMarketplaces": {
     "cursor-plugins": {
       "source": {
@@ -184,15 +184,43 @@
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
     }
   },
   "tui": "fullscreen",
-  "switchModelsOnFlag": true,
-  "remoteControlAtStartup": true,
-  "skipAutoPermissionPrompt": true,
-  "idleCompaction": false,
   "voice": {
     "enabled": true
-  }
+  },
+  "idleCompaction": false,
+  "switchModelsOnFlag": true,
+  "remoteControlAtStartup": true,
+  "skipAutoPermissionPrompt": true
 }
