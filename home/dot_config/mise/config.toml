@@ -59,6 +59,10 @@ minimum_release_age = "3d"
 [settings.python]
 compile = false
 
+[settings.github]
+# gh keeps its token in the macOS keychain, which mise does not read; ask gh for it
+credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
+
 [settings.self_update]
 auto = true
 
