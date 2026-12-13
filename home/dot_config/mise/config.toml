@@ -89,6 +89,10 @@ global_auto = true
 "brew:zsh" = "latest"
 "brew:zsh-completions" = "latest"
 "brew:bash" = "latest"
+# conda-forge's osx-arm64 vim (9.2.1252 and later) links these from /opt/homebrew
+# without declaring them; drop both once a fixed vim build is published
+"brew:libsodium" = "latest"
+"brew:pixman" = "latest"
 "brew-cask:amical" = "latest"
 "brew-cask:claude" = "latest"
 "brew-cask:firefox" = "latest"
