@@ -16,7 +16,6 @@ bun = "latest"
 uv = "latest"
 neovim = "latest"
 "pipx:ansible" = "latest"
-"github:koh-sh/ccnewline" = { version = "latest", minimum_release_age = "0d" }
 "github:koh-sh/codebuild-multirunner" = { version = "latest", minimum_release_age = "0d" }
 "github:koh-sh/apcdeploy" = { version = "latest", minimum_release_age = "0d" }
 fnox = "latest"
