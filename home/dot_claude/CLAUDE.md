@@ -14,7 +14,7 @@ also flags outdated or conflicting instructions in this file.
 ## Language
 - For text written into a repository (code comments, commit messages, PR
   descriptions, docs), follow the project's own rules first. Without one, use
-  English in a public repository (check with `gh repo view --json visibility`),
+  English in a public repository (check with `gh api 'repos/{owner}/{repo}' --jq .visibility`),
   and in a private repository match the language of its existing content,
   falling back to English when unclear
 
